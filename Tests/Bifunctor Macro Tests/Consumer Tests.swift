@@ -1,18 +1,20 @@
-import Bifunctor_Macro
-import Testing
+#if BifunctorMacro
+    import Bifunctor_Macro
+    import Testing
 
-@Bifunctor
-private struct Pair<First, Second> {
-    var first: First
-    var second: Second
-}
+    @Bifunctor
+    private struct Pair<First, Second> {
+        var first: First
+        var second: Second
+    }
 
-@Test
-func `derived bimap obeys identity and independent mapping`() {
-    let pair = Pair(first: 21, second: "Blob")
+    @Test
+    func `derived bimap obeys identity and independent mapping`() {
+        let pair = Pair(first: 21, second: "Blob")
 
-    #expect(pair.bimap({ $0 }, { $0 }) == pair)
-    #expect(pair.bimap({ $0 * 2 }, { $0.count }) == Pair(first: 42, second: 4))
-}
+        #expect(pair.bimap({ $0 }, { $0 }) == pair)
+        #expect(pair.bimap({ $0 * 2 }, { $0.count }) == Pair(first: 42, second: 4))
+    }
 
-extension Pair: Equatable where First: Equatable, Second: Equatable {}
+    extension Pair: Equatable where First: Equatable, Second: Equatable {}
+#endif
