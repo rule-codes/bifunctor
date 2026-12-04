@@ -17,10 +17,6 @@ let package = Package(
             name: "Bifunctor",
             targets: ["Bifunctor"]
         ),
-        .library(
-            name: "Bifunctor Test Support",
-            targets: ["Bifunctor Test Support"]
-        ),
         .library(name: "Bifunctor Macro", targets: ["Bifunctor Macro"]),
     ],
     traits: [
@@ -47,37 +43,21 @@ let package = Package(
                 .product(name: "Either", package: "either"),
             ]
         ),
-        .target(
-            name: "Bifunctor Test Support",
-            dependencies: [
-                .target(name: "Bifunctor")
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "Bifunctor Tests",
             dependencies: [
-
                 .target(name: "Bifunctor"),
-                .target(name: "Bifunctor Test Support"),
                 .product(name: "Pair", package: "pair"),
                 .product(name: "Either", package: "either"),
-            ]
-        ),
-        .target(
-            name: "Bifunctor Macro Core",
-            dependencies: [
-                .product(name: "Type Algebra Syntax", package: "algebra"),
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
-                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
             ]
         ),
         .macro(
             name: "Bifunctor Macro Plugin",
             dependencies: [
-                .target(name: "Bifunctor Macro Core"),
+                .product(name: "Type Algebra Syntax", package: "algebra"),
                 .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
             ]
         ),

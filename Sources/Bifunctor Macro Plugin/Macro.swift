@@ -1,5 +1,4 @@
 #if BifunctorMacro
-    import Bifunctor_Macro_Core
     public import SwiftSyntax
     public import SwiftSyntaxMacros
 

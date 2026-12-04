@@ -1,12 +1,12 @@
 #if BifunctorMacro
-    public import SwiftSyntax
+    import SwiftSyntax
     import SwiftSyntaxBuilder
     import Type_Algebra_Syntax
 
-    public enum Derivation {}
+    enum Derivation {}
 
     extension Derivation {
-        public static func expansion(of declaration: some DeclGroupSyntax) -> [DeclSyntax] {
+        static func expansion(of declaration: some DeclGroupSyntax) -> [DeclSyntax] {
             // swift-linter:disable:next do throws for typed catch
             // REASON: Type.Syntax.Mapping.members has an untyped throws boundary.
             do {
