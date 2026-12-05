@@ -1,7 +1,7 @@
 #if BifunctorMacro
     import SwiftSyntax
     import SwiftSyntaxBuilder
-    import Type_Algebra_Syntax
+    import Algebra_Shape_Macro_Support
 
     enum Derivation {}
 
@@ -10,7 +10,7 @@
             // swift-linter:disable:next do throws for typed catch
             // REASON: Type.Syntax.Mapping.members has an untyped throws boundary.
             do {
-                return try Type.Syntax.Mapping.members(
+                return try Algebra.Shape.Syntax.Mapping.members(
                     of: declaration,
                     method: "bimap",
                     parameters: [

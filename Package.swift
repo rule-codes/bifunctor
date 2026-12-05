@@ -23,7 +23,7 @@ let package = Package(
         .trait(name: "BifunctorMacro", description: "Bifunctor Macro and the dependencies only it needs")
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/algebra", branch: "main"),
+        .package(url: "https://github.com/rule-codes/algebra", branch: "main", traits: [.defaults, "Syntax"]),
 
         .package(
             url: "https://github.com/rule-codes/pair",
@@ -54,7 +54,7 @@ let package = Package(
         .macro(
             name: "Bifunctor Macro Plugin",
             dependencies: [
-                .product(name: "Type Algebra Syntax", package: "algebra"),
+                .product(name: "Algebra Shape Macro Support", package: "algebra"),
                 .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
