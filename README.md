@@ -1,6 +1,6 @@
 # bifunctor
 
-Use this package when a value has two independent type parameters you want to map at once, or when you need to move between a pair holding a choice and a choice of pairs. Start from the `@Bifunctor` macro (in `Bifunctor Macro`, enabled by the `BifunctorMacro` trait) to derive `bimap` on a generic struct or enum, and from `Bifunctor.Distributivity` to convert between `Pair` of `Either` and `Either` of `Pair`. For a type with one mapped parameter use swift-functor instead; for one contravariant and one covariant parameter use swift-profunctor.
+Use this package when a value has two independent type parameters you want to map at once, or when you need to move between a pair holding a choice and a choice of pairs. Start from the `@Bifunctor` macro (in `Bifunctor Macro`, enabled by the `BifunctorMacro` trait) to derive `bimap` on a generic struct or enum, and from `Bifunctor.Distributivity` to convert between `Pair` of `Either` and `Either` of `Pair`. For a type with one mapped parameter use functor instead; for one contravariant and one covariant parameter use profunctor.
 
 ## Laws
 
