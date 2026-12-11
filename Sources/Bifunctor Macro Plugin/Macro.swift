@@ -2,7 +2,8 @@
     public import SwiftSyntax
     public import SwiftSyntaxMacros
 
-    @frozen public struct Macro: MemberMacro {}
+    // UNFROZEN: a macro implementation; its layout is no part of its interface
+    public struct Macro: MemberMacro {}
 
     extension Macro {
         public static func expansion(

@@ -1,1 +1,1 @@
-@frozen public enum Bifunctor: Sendable {}
+public enum Bifunctor: Sendable {}
