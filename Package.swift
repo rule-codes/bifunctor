@@ -69,6 +69,15 @@ let package = Package(
             name: "Bifunctor Macro Tests",
             dependencies: [.target(name: "Bifunctor Macro")]
         ),
+        .testTarget(
+            name: "Bifunctor Macro Plugin Tests",
+            dependencies: [
+                .target(name: "Bifunctor Macro Plugin"),
+                .product(name: "SwiftSyntax", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxMacroExpansion", package: "swift-syntax"),
+            ]
+        ),
     ],
     swiftLanguageModes: [.v6]
 )
