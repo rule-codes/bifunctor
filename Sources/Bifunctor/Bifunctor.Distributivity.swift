@@ -3,7 +3,7 @@ public import Pair
 
 extension Bifunctor {
 
-    public enum Distributivity: Sendable {}
+    @frozen public enum Distributivity: Sendable {}
 }
 
 extension Bifunctor.Distributivity {
