@@ -7,10 +7,8 @@
 
     extension Derivation {
         static func expansion(of declaration: some DeclGroupSyntax) -> [DeclSyntax] {
-            // swift-linter:disable:next do throws for typed catch
-            // REASON: Type.Syntax.Mapping.members has an untyped throws boundary.
-            do {
-                return try Algebra.Shape.Syntax.Mapping.members(
+            let result = Result {
+                try Algebra.Shape.Syntax.Mapping.members(
                     of: declaration,
                     method: "bimap",
                     parameters: [
@@ -18,7 +16,12 @@
                         .init("MappedSecond", forward: "second"),
                     ]
                 )
-            } catch {
+            }
+            switch result {
+            case .success(let members):
+                return members
+
+            case .failure(let error):
                 return [
                     DeclSyntax(
                         stringLiteral:
