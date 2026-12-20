@@ -54,11 +54,11 @@ let package = Package(
         .macro(
             name: "Bifunctor Macro Plugin",
             dependencies: [
-                .product(name: "Algebra Shape Syntax", package: "algebra"),
-                .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
-                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
-                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
+                .product(name: "Algebra Shape Syntax", package: "algebra", condition: .when(traits: ["BifunctorMacro"])),
+                .product(name: "SwiftCompilerPlugin", package: "swift-syntax", condition: .when(traits: ["BifunctorMacro"])),
+                .product(name: "SwiftSyntax", package: "swift-syntax", condition: .when(traits: ["BifunctorMacro"])),
+                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax", condition: .when(traits: ["BifunctorMacro"])),
+                .product(name: "SwiftSyntaxMacros", package: "swift-syntax", condition: .when(traits: ["BifunctorMacro"])),
             ]
         ),
         .target(
